@@ -31,7 +31,7 @@ test('can accept initial state', () => {
   tweenable.tween({
     to: { x: 10 },
     duration: 1000,
-    render: function(_state) {
+    render: function (_state) {
       state = _state
     },
   })
@@ -69,7 +69,7 @@ describe('#tween', () => {
       from: { x: 0 },
       to: { x: 100 },
       duration: 1000,
-      render: function(_state, offset) {
+      render: function (_state, offset) {
         capturedOffset = offset
       },
     })
@@ -124,7 +124,7 @@ describe('#tween', () => {
 
     test('supports tokens', () => {
       Tweenable.now = () => 0
-      easingFn = pos => pos
+      easingFn = (pos) => pos
       tweenable.tween({
         from: { x: 'rgb(0,0,0)' },
         to: { x: 'rgb(255,255,255)' },
@@ -198,7 +198,7 @@ describe('#tween', () => {
           from: { x: 0 },
           to: { x: 10 },
           duration: 500,
-          render: currentState => (testState = currentState),
+          render: (currentState) => (testState = currentState),
         })
 
         Tweenable.now = () => 250
@@ -217,7 +217,7 @@ describe('#tween', () => {
           from: { x: 0 },
           to: { x: 10 },
           duration: 500,
-          start: currentState => (testState = currentState),
+          start: (currentState) => (testState = currentState),
         })
 
         Tweenable.now = () => 500
@@ -231,7 +231,7 @@ describe('#tween', () => {
   describe('promise support', () => {
     test('supports third party libraries', () => {
       const { _promiseCtor } = tweenable.tween({
-        promise: (Promised as unknown) as PromiseConstructor,
+        promise: Promised as unknown as PromiseConstructor,
 
         from: { x: 0 },
         to: { x: 10 },
@@ -254,7 +254,7 @@ describe('#tween', () => {
             to: { x: 10 },
             duration: 500,
           })
-          .then(promisedData => {
+          .then((promisedData) => {
             testState = promisedData.state
             return promisedData
           })
@@ -270,7 +270,7 @@ describe('#tween', () => {
       })
     })
     describe('finally', () => {
-      test('runs finally with no parameters', done => {
+      test('runs finally with no parameters', (done) => {
         Tweenable.now = () => 0
         tweenable = new Tweenable()
 
@@ -280,7 +280,7 @@ describe('#tween', () => {
           duration: 500,
         })
         tween
-          .catch(_ => _)
+          .catch((_) => _)
           .finally((state?: TweenState) => {
             expect(state).toEqual(undefined)
             done()
@@ -296,7 +296,7 @@ describe('#tween', () => {
     describe('rejection', () => {
       let testState: TweenState
 
-      test('rejects with final state', done => {
+      test('rejects with final state', (done) => {
         Tweenable.now = () => 0
         tweenable = new Tweenable()
 
@@ -306,7 +306,7 @@ describe('#tween', () => {
           duration: 500,
         })
 
-        tween.catch(promisedData => {
+        tween.catch((promisedData) => {
           testState = promisedData.state
           return promisedData
         })
@@ -492,7 +492,7 @@ describe('#seek', () => {
       from: { x: 0 },
       to: { x: 100 },
       duration: 1000,
-      render: function(state) {
+      render: function (state) {
         computedX = state.x
       },
     })
@@ -654,7 +654,7 @@ describe('#stop', () => {
 })
 
 describe('cancel', () => {
-  test('rejects a tween promise', done => {
+  test('rejects a tween promise', (done) => {
     Tweenable.now = () => 0
 
     const tweenable = new Tweenable()
