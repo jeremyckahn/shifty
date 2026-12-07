@@ -103,11 +103,7 @@ export type EasingObject = Record<keyof TweenState, EasingKey | EasingFunction>
  * A user-specified easing identifier or implementation.
  */
 export type Easing =
-  | EasingKey
-  | string
-  | EasingFunction
-  | EasingObject
-  | number[]
+  EasingKey | string | EasingFunction | EasingObject | number[]
 
 /**
  * {@link !Promise} resolution handler.

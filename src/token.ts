@@ -123,7 +123,7 @@ const filterStringChunks = (
 
   if (patternMatches) {
     patternMatches.forEach(
-      match =>
+      (match) =>
         (filteredString = filteredString.replace(
           VALUE_PLACEHOLDER,
           filter(match)
@@ -154,7 +154,7 @@ const sanitizeRGBAChunk = (rgbChunk: string): string => {
   const rgbaRawValues = rgbChunk.match(R_UNFORMATTED_VALUES) ?? []
   const rgbNumbers = rgbaRawValues
     .slice(0, 3)
-    .map(rgbChunk => Math.floor(Number(rgbChunk)))
+    .map((rgbChunk) => Math.floor(Number(rgbChunk)))
   const prefix = rgbChunk.match(R_RGBA_PREFIX)?.[0]
 
   if (rgbaRawValues.length === 3) {
@@ -219,7 +219,7 @@ const extractPropertyChunks = (
 ): PropertyChunks => {
   const extractedValues: PropertyChunks = {}
 
-  chunkNames.forEach(chunkName => {
+  chunkNames.forEach((chunkName) => {
     extractedValues[chunkName] = stateObject[chunkName]
     delete stateObject[chunkName]
   })
@@ -230,14 +230,15 @@ const extractPropertyChunks = (
 const getValuesList = (
   stateObject: TweenState,
   chunkNames: Array<string>
-): Array<number> => chunkNames.map(chunkName => Number(stateObject[chunkName]))
+): Array<number> =>
+  chunkNames.map((chunkName) => Number(stateObject[chunkName]))
 
 const getFormattedValues = (
   formatString: string,
   rawValues: Array<number>
 ): string => {
   rawValues.forEach(
-    rawValue =>
+    (rawValue) =>
       (formatString = formatString.replace(
         VALUE_PLACEHOLDER,
         String(+rawValue.toFixed(4))
@@ -285,7 +286,7 @@ const expandEasingObject = (
       }
     } else {
       // easing is a function
-      chunkNames.forEach(chunkName => (easingObject[chunkName] = easing))
+      chunkNames.forEach((chunkName) => (easingObject[chunkName] = easing))
     }
 
     delete easingObject[prop]
@@ -302,7 +303,7 @@ const collapseEasingObject = (
 
     if (typeof firstEasing === 'string') {
       easingObject[prop] = chunkNames
-        .map(chunkName => {
+        .map((chunkName) => {
           const easingName = easingObject[chunkName]
           delete easingObject[chunkName]
 
@@ -341,33 +342,23 @@ export function tweenCreated(tweenable: Tweenable) {
 }
 
 export function beforeTween(tweenable: Tweenable) {
-  const {
-    _currentState,
-    _originalState,
-    _targetState,
-    _easing,
-    _tokenData,
-  } = tweenable
+  const { _currentState, _originalState, _targetState, _easing, _tokenData } =
+    tweenable
 
   if (typeof _easing !== 'function' && _tokenData) {
     expandEasingObject(_easing, _tokenData)
   }
 
   // eslint-disable-next-line @typescript-eslint/no-extra-semi
-  ;[_currentState, _originalState, _targetState].forEach(state =>
+  ;[_currentState, _originalState, _targetState].forEach((state) =>
     expandFormattedProperties(state, _tokenData ?? {})
   )
 }
 
 export function afterTween(tweenable: Tweenable) {
-  const {
-    _currentState,
-    _originalState,
-    _targetState,
-    _easing,
-    _tokenData,
-  } = tweenable
-  ;[_currentState, _originalState, _targetState].forEach(state =>
+  const { _currentState, _originalState, _targetState, _easing, _tokenData } =
+    tweenable
+  ;[_currentState, _originalState, _targetState].forEach((state) =>
     collapseFormattedProperties(state, _tokenData ?? {})
   )
 

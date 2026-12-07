@@ -22,7 +22,7 @@ const esmTypesFile = 'shifty.node.d.mts'
 const exportedNames = Object.keys(require(path.join(distDir, cjsFile)))
 
 const invalidName = exportedNames.find(
-  name => !/^[A-Za-z_$][\w$]*$/.test(name) || name === 'default'
+  (name) => !/^[A-Za-z_$][\w$]*$/.test(name) || name === 'default'
 )
 
 if (invalidName) {
@@ -37,7 +37,7 @@ const contents = [
   ``,
   `export default shifty`,
   ``,
-  ...exportedNames.map(name => `export const ${name} = shifty.${name}`),
+  ...exportedNames.map((name) => `export const ${name} = shifty.${name}`),
   ``,
 ].join('\n')
 

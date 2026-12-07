@@ -53,7 +53,7 @@ export class Scene {
    *     );
    */
   get promises() {
-    return this._tweenables.map(tweenable => tweenable.then())
+    return this._tweenables.map((tweenable) => tweenable.then())
   }
 
   /**
@@ -103,7 +103,7 @@ export class Scene {
    * Scene}.
    */
   tween() {
-    this._tweenables.forEach(tweenable => tweenable.tween())
+    this._tweenables.forEach((tweenable) => tweenable.tween())
 
     return this
   }
@@ -112,7 +112,7 @@ export class Scene {
    * Call {@link Tweenable#pause} all {@link Tweenable}s in this {@link Scene}.
    */
   pause() {
-    this._tweenables.forEach(tweenable => tweenable.pause())
+    this._tweenables.forEach((tweenable) => tweenable.pause())
 
     return this
   }
@@ -124,7 +124,7 @@ export class Scene {
   resume() {
     this._tweenables
       .filter(({ hasEnded }) => !hasEnded)
-      .forEach(tweenable => tweenable.resume())
+      .forEach((tweenable) => tweenable.resume())
 
     return this
   }
@@ -134,7 +134,7 @@ export class Scene {
    * Scene}.
    */
   stop(gotoEnd: boolean) {
-    this._tweenables.forEach(tweenable => tweenable.stop(gotoEnd))
+    this._tweenables.forEach((tweenable) => tweenable.stop(gotoEnd))
 
     return this
   }
